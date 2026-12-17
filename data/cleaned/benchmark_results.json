@@ -1,0 +1,43 @@
+{
+  "benchmarks": [
+    {
+      "method": "CSV (Tam oxuma)",
+      "rows": 120400,
+      "file_size_mb": 7.66,
+      "read_time_sec": 0.0463,
+      "peak_memory_mb": 9.65,
+      "dataframe_memory_mb": 11.53
+    },
+    {
+      "method": "CSV (chunksize=20000)",
+      "rows": 120133,
+      "file_size_mb": 7.66,
+      "read_time_sec": 0.1024,
+      "peak_memory_mb": 3.07,
+      "dataframe_memory_mb": 0.0
+    },
+    {
+      "method": "Parquet (Tam oxuma)",
+      "rows": 120400,
+      "file_size_mb": 1.53,
+      "read_time_sec": 0.0358,
+      "peak_memory_mb": 0.54,
+      "dataframe_memory_mb": 11.53
+    }
+  ],
+  "stats": {
+    "amount_mean": 51.18,
+    "amount_median": 42.49,
+    "amount_std": 34.72,
+    "amount_var": 1205.48,
+    "delivery_mean": 28.7,
+    "delivery_median": 28.7,
+    "distance_mean": 11.49,
+    "python_loop_ms": 10.52,
+    "numpy_ms": 1.46,
+    "numpy_speedup": 7.2
+  },
+  "cleaned_rows": 119733,
+  "cleaned_csv_mb": 8.54,
+  "cleaned_parquet_mb": 1.4
+}
