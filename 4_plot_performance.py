@@ -20,14 +20,12 @@ def create_performance_charts():
     benchmarks = bench["benchmarks"]
     stats = bench["stats"]
 
-    # 1-ci qrafik: CSV vs Parquet — Fayl ölçüsü (MB) və Oxunma vaxtı (saniyə)
     csv_item = benchmarks[0]
     chunk_item = benchmarks[1]
     parquet_item = benchmarks[2]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.6))
 
-    # Sol panel: Fayl ölçüsü (MB)
     fmt_names = ["CSV", "Parquet"]
     fmt_sizes = [csv_item["file_size_mb"], parquet_item["file_size_mb"]]
     bars1 = ax1.bar(fmt_names, fmt_sizes, color=["#DC2626", "#059669"], width=0.52)
@@ -38,7 +36,6 @@ def create_performance_charts():
     for bar, val in zip(bars1, fmt_sizes):
         ax1.text(bar.get_x() + bar.get_width() / 2, val + max(fmt_sizes) * 0.03, f"{val:.2f} MB", ha="center", va="bottom", fontsize=10.5, fontweight="bold")
 
-    # Sağ panel: Oxunma müddəti (saniyə)
     m_names = ["CSV\n(Tam)", "CSV\n(chunksize)", "Parquet\n(Tam)"]
     m_times = [csv_item["read_time_sec"], chunk_item["read_time_sec"], parquet_item["read_time_sec"]]
     bars2 = ax2.bar(m_names, m_times, color=["#DC2626", "#D97706", "#059669"], width=0.52)
@@ -54,7 +51,6 @@ def create_performance_charts():
     plt.savefig("charts/1_format_speed_size.png", dpi=180)
     plt.close()
 
-    # 2-ci qrafik: Pik RAM istifadəsi (MB) və Python vs NumPy sürəti
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.6))
 
     mem_vals = [csv_item["peak_memory_mb"], chunk_item["peak_memory_mb"], parquet_item["peak_memory_mb"]]
@@ -81,7 +77,6 @@ def create_performance_charts():
     plt.savefig("charts/2_memory_and_numpy.png", dpi=180)
     plt.close()
 
-    # 3-cü qrafik: Şəhərlər üzrə ümumi sifariş dövriyyəsi (SQLite-dən)
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
@@ -110,7 +105,6 @@ def create_performance_charts():
     plt.savefig("charts/3_city_revenue.png", dpi=180)
     plt.close()
 
-    # 4-cü qrafik: Xidmət növləri üzrə ümumi gəlir
     cursor.execute("""
     SELECT Services.service_name, ROUND(SUM(Orders.order_amount), 2), ROUND(AVG(Orders.order_amount), 2)
     FROM Orders
