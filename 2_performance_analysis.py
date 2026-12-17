@@ -4,7 +4,7 @@ import time
 import tracemalloc
 import numpy as np
 import pandas as pd
-import pyarrow.parquet  # İlk oxunma zamanı modul yüklənmə gecikməsi olmaması üçün
+import pyarrow.parquet  
 
 
 RAW_CSV = "data/raw/orders_large.csv"
@@ -118,7 +118,6 @@ def numpy_stats_and_speed(df):
     minutes = df["delivery_min"].to_numpy()
     distances = df["distance_km"].to_numpy()
 
-    # Python for dövrü vs NumPy vektor hesablaması
     amount_list = amounts.tolist()
 
     t0 = time.perf_counter()
@@ -177,7 +176,6 @@ def main():
     cleaned_df = clean_dataset(df_csv)
     stats_info = numpy_stats_and_speed(cleaned_df)
 
-    # Təmizlənmiş faylları CSV və Parquet kimi saxlayırıq
     os.makedirs("data/cleaned", exist_ok=True)
     cleaned_df.to_csv(CLEAN_CSV, index=False, encoding="utf-8-sig")
     cleaned_df.to_parquet(CLEAN_PARQUET, index=False)
