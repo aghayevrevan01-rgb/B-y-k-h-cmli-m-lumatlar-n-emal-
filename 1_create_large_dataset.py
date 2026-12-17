@@ -23,7 +23,6 @@ def generate_large_orders(total_rows=120000):
     ]
     service_probs = [0.36, 0.24, 0.18, 0.12, 0.10]
 
-    # 120 000 sifarişin sütunlarını NumPy ilə sürətli yaradırıq
     order_ids = np.arange(1, total_rows + 1)
     chosen_cities = np.random.choice(cities, size=total_rows, p=city_probs)
     chosen_services = np.random.choice(services, size=total_rows, p=service_probs)
@@ -36,7 +35,6 @@ def generate_large_orders(total_rows=120000):
     delivery_min = np.round(12.0 + distance_km * 1.45 + np.random.normal(0, 4.5, size=total_rows), 1)
     delivery_min = np.clip(delivery_min, 8.0, 95.0)
 
-    # Xidmət növünə görə real məbləğ aralığı (AZN)
     base_amounts = np.where(
         chosen_services == "Geyim və Mağaza",
         np.random.uniform(35, 190, size=total_rows),
@@ -68,7 +66,6 @@ def generate_large_orders(total_rows=120000):
         "rating": rating,
     })
 
-    # Təmizləmə mərhələsi üçün az sayda boş dəyər və təkrar sətir əlavə edirik
     df.loc[df.index % 300 == 0, "delivery_min"] = np.nan
     df.loc[df.index % 450 == 0, "city"] = None
     df.loc[df.index % 500 == 0, "rating"] = np.nan
@@ -83,7 +80,6 @@ def save_raw_datasets(df):
     csv_path = "data/raw/orders_large.csv"
     parquet_path = "data/raw/orders_large.parquet"
 
-    # Excel-də Azərbaycan hərflərinin düzgün görünməsi üçün utf-8-sig istifadə edirik
     df.to_csv(csv_path, index=False, encoding="utf-8-sig")
     df.to_parquet(parquet_path, index=False)
 
