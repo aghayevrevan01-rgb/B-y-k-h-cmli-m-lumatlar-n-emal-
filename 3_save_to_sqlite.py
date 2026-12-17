@@ -27,7 +27,6 @@ def load_to_sqlite():
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
 
-        # SQLite-də Foreign Key yoxlamasını aktivləşdiririk
         cursor.execute("PRAGMA foreign_keys = ON")
 
         cursor.execute("DROP TABLE IF EXISTS Orders")
@@ -76,7 +75,6 @@ def load_to_sqlite():
         )
         """)
 
-        # Şəhərləri əlavə edirik
         city_names = sorted(df["city"].unique())
         city_map = {}
         city_rows = []
@@ -86,7 +84,6 @@ def load_to_sqlite():
 
         cursor.executemany("INSERT INTO Cities (city_id, city_name) VALUES (?, ?)", city_rows)
 
-        # Xidmət növlərini əlavə edirik
         service_names = sorted(df["service_type"].unique())
         service_map = {}
         service_rows = []
@@ -96,7 +93,6 @@ def load_to_sqlite():
 
         cursor.executemany("INSERT INTO Services (service_id, service_name) VALUES (?, ?)", service_rows)
 
-        # 119 000+ sifarişi toplu şəkildə (executemany) bazaya yazırıq
         order_rows = []
         for row in df.itertuples(index=False):
             order_rows.append((
@@ -118,7 +114,6 @@ def load_to_sqlite():
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, order_rows)
 
-        # Performans ölçmə nəticələrini bazaya yazırıq
         metric_rows = []
         for idx, item in enumerate(bench_data["benchmarks"], start=1):
             metric_rows.append((
